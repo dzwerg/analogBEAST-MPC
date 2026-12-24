@@ -17,13 +17,25 @@ struct Beast : mpc::Plugin {
         mpc::PluginInfo i;
         i.name="ANALOGBEAST"; i.vendor="dzwerg";
         i.uniqueId=MPC_FOURCC('A','b','M','1');
-        i.version=100; i.isInstrument=true; i.numInputs=0; i.numOutputs=2;
+        i.version=101; i.isInstrument=true; i.numInputs=0; i.numOutputs=2;
         return i;
     }
     Beast():mpc::Plugin(info()){
         using namespace mpc;
 #include "params.inc"
-        addParam(boolParam("random","Random",false));
+        auto trigger=boolParam("random","Random",false);
+        trigger.automatable=false;
+        addParam(trigger);
+    }
+    // Keep the existing preset ID and parameter order. A gesture can start
+    // and finish between two process calls, so capture its rising edge here.
+    static constexpr int triggerIndex=43;
+    std::atomic<bool> pressed{false};
+    std::atomic<unsigned> pending{0};
+    void parameterChanged(int index,float value) override {
+        if(index!=triggerIndex)return;
+        const bool down=value>=0.5f;
+        if(!pressed.exchange(down) && down)pending.fetch_add(1);
     }
     struct Key {
         Voice state{};
@@ -56,6 +68,8 @@ struct Beast : mpc::Plugin {
         for(int& w:wheel)w=0;
         field.last_pitch[0]=0;
         pos=128; age=0;
+        set(triggerIndex,0);
+        pending.store(0);
         std::fill_n(mix,160,0.f);
     }
     void midi(const mpc::MidiEvent& e){
@@ -83,7 +97,6 @@ struct Beast : mpc::Plugin {
         set(6,getInt(6)>>3); set(26,getInt(26)>>2);
         set(38,64+noise32(&seed)%4017);set(39,64+noise32(&seed)%16257);
         set(40,10000+noise32(&seed)%20000);set(41,10000);set(42,23909);
-        set(43,0);
     }
     void block(){
         std::copy_n(mix+128,32,mix);
@@ -113,7 +126,13 @@ struct Beast : mpc::Plugin {
         }
     }
     void process(mpc::ProcessContext& ctx) override {
-        if(getBool(43))randomize();
+        // Consume at most one press per block, even for rapid repeated taps.
+        if(pending.load()){
+            pending.fetch_sub(1);
+            randomize();
+            for(int i=0;i<triggerIndex;++i)notifyHostParameterChanged(i);
+            requestDisplayUpdate();
+        }
         int e=0;
         for(int i=0;i<ctx.numFrames;i++){
             while(e<ctx.numMidiEvents&&ctx.midi[e].sampleOffset<=i)midi(ctx.midi[e++]);

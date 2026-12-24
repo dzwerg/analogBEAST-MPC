@@ -56,7 +56,7 @@ int main(){
         events[0]={0,{176,123,0},3};c.numMidiEvents=1;
         synth.process(c);
         for(auto& k:synth.keys)assert(k.tail);
-        synth.set(43,1);synth.process(c);
+        synth.set(43,1);synth.set(43,0);synth.process(c);
         assert(!synth.getBool(43)&&synth.getInt(4)>=65);
     }
     printf("409600 FIELD samples identical. MIDI and host checks OK. sizeof Beast %zu bytes\n",sizeof(Beast));

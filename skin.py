@@ -15,7 +15,7 @@ for page,sections in dict(OSC=['OSC 1','OSC 2','MIXER'],MIX=['LEVELS','SUB + OVE
         d.text((x,y),t,font=ImageFont.truetype('DejaVuSans-Bold.ttf',size),fill=color,anchor='lm')
     label(132,548,'ANALOGBEAST',44)
     label(536,550,'/   '+page,26,'#bf3c0e')
-    label(952,550,'MPC    •    6 VOICES',23)
+    label(836,550,'MPC    •    6 VOICES',23)
     im.save('assets/'+page+'.png')
 strip=Image.new('RGBA',(77,77*127))
 for i in range(127):
@@ -39,3 +39,13 @@ for n,width in [(3,77),(4,56)]:
     im=Image.new('RGBA',(width,56))
     ImageDraw.Draw(im).rounded_rectangle((1,1,width-2,54),7,'#deddd7',ink,2)
     im.save(f'assets/seg{n}_off.png')
+
+# WEB controls.js, 24-unit dice icon, resting and pressed faces.
+for state,bg,fg in [('idle',orange,ink),('press',ink,orange)]:
+    button=Image.new('RGBA',(336,336))
+    draw=ImageDraw.Draw(button)
+    draw.rounded_rectangle((2,2,333,333),50,bg,ink,7)
+    draw.rounded_rectangle((78,78,258,258),20,outline=fg,width=16)
+    for x,y in [(7,7),(16,7),(12,12),(7,17),(16,17)]:
+        draw.ellipse((38+10*x,38+10*y,51+10*x,51+10*y),fg)
+    button.resize((84,84),Image.Resampling.LANCZOS).save(f'assets/dice-{state}.png')

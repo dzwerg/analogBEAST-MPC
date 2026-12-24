@@ -19,5 +19,6 @@ if [ "$("$ZIG" -m ziglang version 2>/dev/null || true)" != "0.17.1" ]; then
 fi
 node generate.js
 python3 "$sdk/tools/build.py" .
+PYTHONPATH="$sdk/tools" python3 touch.py
 python3 "$sdk/tools/validate.py" . --strict
 python3 "$sdk/tools/package.py" .

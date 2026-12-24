@@ -12,7 +12,6 @@ specs.forEach(({label,min,max,options},i)=>{
 write('src/params.inc',defs.join('\n')+'\n')
 write('presets/presets.json',json({presets:factory.map(preset)}))
 const page=(name,ids)=>({name,background:name+'.png',controls:ids.map(i=>{
-  if(i===21)return {param:'Random',widget:'switch'}
   const {label,options,min}=specs[i]
   return {param:label,widget:options&&!min&&options.length<=4?'switch':'knob'}
 })})
@@ -25,6 +24,6 @@ write('ui.json',json({
     page('MIX',[4,5,6,43,23,24,25,26,29,30,27,28]),
     page('FILTER',[13,0,1,14,15,22,16,3,17,18,19,20]),
     page('MOD',[31,32,33,37,34,35,36,38]),
-    page('AMP',[39,40,41,42,43,0,1,21])
+    page('AMP',[39,40,41,42,43,0,1])
   ]
 }))
