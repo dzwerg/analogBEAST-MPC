@@ -1,0 +1,8 @@
+{
+  "name":"ANALOGBEAST","manufacturer":"dzwerg","version":"0.1.0",
+  "format":"vst2","kind":"instrument","uid":"AbM1",
+  "numInputs":0,"numOutputs":2,"category":"Synth",
+  "file32":"VST/analogbeast-arm32.so","file64":"VST/analogbeast-arm64.so",
+  "description":"Six-voice FIELD v1.4.0 synthesizer. Hardware test build.",
+  "license":"GPL-3.0-only"
+}

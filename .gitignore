@@ -1,0 +1,4 @@
+build/
+.sdk/
+*.zip
+__pycache__/

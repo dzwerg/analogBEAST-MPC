@@ -1,0 +1,53 @@
+# ANALOGBEAST MPC · 0.1.0
+
+Privater Testbuild für Akai MPC Standalone. Kein Stable Release vor dem Hardwaretest auf der MPC Live II.
+
+## Installation auf der Live II
+
+1. MPC OS **3.10.1 oder neuer** verwenden. Unter **Preferences → Enhancements (Beta)** zuerst **Enable Enhancements**, dann **External Plugin Support** einschalten.
+2. ZIP entpacken. Den vollständigen Ordner `dzwerg - VST - ANALOGBEAST` unverändert in `VST2 Plugins` auf der obersten Ebene einer SD-Karte oder eines USB-Laufwerks kopieren. Die Datei muss unter `VST2 Plugins/dzwerg - VST - ANALOGBEAST/plugin.json` liegen.
+3. Medium anschließen und bei Bedarf neu starten. Auf einer Plugin-Spur unter **External Plugins** das Instrument auswählen. Mit niedriger Abhörlautstärke beginnen. Sieben Werksklänge stehen im MPC-Preset-Browser.
+4. Zum Entfernen bei geschlossener Session nur den Plugin-Ordner vom Medium nehmen. Eigene Presets separat sichern.
+
+Das [offizielle SDK 1.2](https://github.com/inmusic-software/mpc-plugin-builder-sdk/tree/0e1866d2bb7d7527b4a1bde532aa754516bd0544) dokumentiert Live II als ARM32 in docs/building.md und docs/plugin-folder-format.md. Eine Statuszeile im Build nennt sie abweichend unter ARM64. Beide Bibliotheken sind enthalten. Das Instrument läuft nicht auf MPC Sample.
+
+## Bedienung
+
+![Filter-Seite im SDK](FILTER.png)
+
+Pro Zeile eine Bank mit vier Q-Links. OSC steuert beide Oszillatoren, MIX die Pegel, Sub, Obertöne, Unison und Glide. FILTER enthält die zehn Filter und die Filterhüllkurve. MOD bietet zwei Modulationswege. AMP enthält die Lautstärkehüllkurve und Random. Random ersetzt den aktuellen Klang direkt. Vorher sichern. Die Amp-Zeiten verwenden WEB-Rohwerte, bei Release bedeutet ein größerer Wert eine kürzere Zeit. Pitch Bend umfasst ±2 Halbtöne, CC1 erhöht Vibrato. Velocity wirkt linear auf den Pegel.
+
+Die Touch-Seiten verwenden das WEB-Zeichen, helle Flächen, orange Akzente und einen eigenen Reglerfilm. Die Schalter basieren auf den SDK-Widgets. Presetwahl über den Host. Für Live-Oszilloskop und Spektrum wurde in der dokumentierten TUI keine Schnittstelle für den Audiopuffer gefunden.
+
+## Build und Test
+
+Getestet unter Linux mit Git, Node 24, Python 3 mit venv und pip sowie C++17 für den Vergleich. Der erste Build lädt das festgelegte SDK und Zig 0.17.1. Ein vorhandener SDK-Checkout kann über MPC_SDK angegeben werden. Die fertigen PNGs liegen im Repo. Nur zur Neuzeichnung mit skin.py werden Pillow und DejaVu Sans Bold gebraucht.
+
+```sh
+./build.sh
+git clone --depth 1 --branch v1.4.0 https://github.com/dzwerg/analogBEAST-field.git ../field-reference
+tests/check.sh ../field-reference
+python3 .sdk/tools/preview_ui.py .
+```
+
+Das SDK erzeugt das Installationsarchiv in dist/. Zeitstempel in ZIP und XPL können sich ändern. generate.js erzeugt ui.json, src/params.inc und die Werksbank bei jedem Build neu.
+
+## Presets tauschen
+
+Nach dem Build auf dem Rechner einzelne JSON-Patches oder eigene MPC-XPL-Dateien konvertieren. Der Zielpfad muss neu sein.
+
+```sh
+python3 exchange.py xpl klang.json klang.xpl
+python3 exchange.py web klang.xpl klang-web.json
+python3 exchange.py field klang.xpl klang-field.json
+```
+
+Für die MPC die XPL-Datei in den Unterordner Presets des installierten Plugins kopieren und neu laden. Eigene auf der MPC gespeicherte XPL-Dateien liegen unter Plugin Presets. Der Konverter überträgt die 43 Klangwerte. Der alte EG-Reset-Platz bleibt null. Host-FX, externe LFO-Einstellungen und sonstige FIELD-Metadaten werden nicht mitgeführt. Beim FIELD-Export begrenzt WEB Volume nach unten auf 3276. Keine direkte JSON-Auswahl auf der MPC.
+
+## Herkunft und Prüfumfang
+
+- GPL-3.0-only. src/field.h und src/dsp.h stammen aus [FIELD v1.4.0](https://github.com/dzwerg/analogBEAST-field/tree/515e99d81799f1aa52d0da82cfc068a1face728b/analogbeast_field). Pro Instanz eigener Arbeitsspeicher und sechs Stimmen. Der Adapter ersetzt die OP-1-Schnittstelle. Der Festkommakern läuft mit 88,2 kHz und 128 Samples pro Block.
+- [WEB](https://github.com/dzwerg/analogBEAST-WEB/tree/014fafe2117c7c902d834478d1a2a4cb2924c85a/public) liefert die drei JS-Module in web/, das Logo und die Vorlage für Amp-ADSR, Random und 32-Tap-Resampling in src/Beast.cpp. Das SDK-Framework steht unter MIT, siehe SDK-LICENSE.
+- SDK-Validierung ohne Fehler und Warnungen. Fünf Touch-Seiten und Q-Link-Zuordnungen. 409.600 identische Samples vor Amp und Resampling bei zehn Filtertypen × fünf Wellenformen × 64 Blöcken. Acht FIELD → XPL → WEB → XPL → FIELD-Rundläufe mit identischen Werten. Die Tests vergleichen keine analogen Geräteausgänge.
+- Native Host-Tests bei 44,1, 48 und 96 kHz prüfen sechs Stimmen, MIDI, Stereoausgang, Release und Random. Instanzgröße im Linux-Test 105.912 Bytes ohne dynamischen SDK-Speicher. Keine Speicherreservierung im eigenen Audiopfad. MIDI greift am nächsten FIELD-Block, bis zu rund 1,45 ms später.
+- **Auf der Live II offen** sind Laden, Touch und Bankwechsel, Parameteranzeige nach Random, User-Preset und Projekt erneut laden, CPU-Last und Aussetzer mit sechs Supersaw-Stimmen, Unison und Modulation sowie der Hörvergleich. Die weiteren MPC-Modelle sind ungetestet.

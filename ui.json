@@ -1,0 +1,255 @@
+{
+  "qlinkGroups": "rows",
+  "knobImage": "dial.png",
+  "knobFrames": 127,
+  "kit": {
+    "theme": "amber",
+    "accent": "ffff622e"
+  },
+  "style": {
+    "background": "fff2f1eb",
+    "text": "ff121212",
+    "muted": "ff252525",
+    "accent": "ffff622e"
+  },
+  "pages": [
+    {
+      "name": "OSC",
+      "background": "OSC.png",
+      "controls": [
+        {
+          "param": "Wave 1",
+          "widget": "knob"
+        },
+        {
+          "param": "Shape",
+          "widget": "knob"
+        },
+        {
+          "param": "Fold",
+          "widget": "knob"
+        },
+        {
+          "param": "Osc 1",
+          "widget": "knob"
+        },
+        {
+          "param": "Wave 2",
+          "widget": "switch"
+        },
+        {
+          "param": "Semitone",
+          "widget": "knob"
+        },
+        {
+          "param": "Fine",
+          "widget": "knob"
+        },
+        {
+          "param": "Osc 2",
+          "widget": "knob"
+        },
+        {
+          "param": "Mode",
+          "widget": "switch"
+        },
+        {
+          "param": "Vibrato",
+          "widget": "knob"
+        },
+        {
+          "param": "Noise",
+          "widget": "knob"
+        },
+        {
+          "param": "Volume",
+          "widget": "knob"
+        }
+      ]
+    },
+    {
+      "name": "MIX",
+      "background": "MIX.png",
+      "controls": [
+        {
+          "param": "Osc 1",
+          "widget": "knob"
+        },
+        {
+          "param": "Osc 2",
+          "widget": "knob"
+        },
+        {
+          "param": "Noise",
+          "widget": "knob"
+        },
+        {
+          "param": "Volume",
+          "widget": "knob"
+        },
+        {
+          "param": "Sub",
+          "widget": "knob"
+        },
+        {
+          "param": "Octave",
+          "widget": "knob"
+        },
+        {
+          "param": "Overtone",
+          "widget": "knob"
+        },
+        {
+          "param": "Harmonic",
+          "widget": "knob"
+        },
+        {
+          "param": "Unison",
+          "widget": "switch"
+        },
+        {
+          "param": "Detune",
+          "widget": "knob"
+        },
+        {
+          "param": "Glide",
+          "widget": "knob"
+        },
+        {
+          "param": "Glide mode",
+          "widget": "switch"
+        }
+      ]
+    },
+    {
+      "name": "FILTER",
+      "background": "FILTER.png",
+      "controls": [
+        {
+          "param": "Filter type",
+          "widget": "knob"
+        },
+        {
+          "param": "Cutoff",
+          "widget": "knob"
+        },
+        {
+          "param": "Resonance",
+          "widget": "knob"
+        },
+        {
+          "param": "Key track",
+          "widget": "knob"
+        },
+        {
+          "param": "Env amt",
+          "widget": "knob"
+        },
+        {
+          "param": "Brute",
+          "widget": "knob"
+        },
+        {
+          "param": "Distortion",
+          "widget": "switch"
+        },
+        {
+          "param": "Fold",
+          "widget": "knob"
+        },
+        {
+          "param": "Filter attack",
+          "widget": "knob"
+        },
+        {
+          "param": "Filter decay",
+          "widget": "knob"
+        },
+        {
+          "param": "Filter sustain",
+          "widget": "knob"
+        },
+        {
+          "param": "Filter release",
+          "widget": "knob"
+        }
+      ]
+    },
+    {
+      "name": "MOD",
+      "background": "MOD.png",
+      "controls": [
+        {
+          "param": "Mod 1 source",
+          "widget": "switch"
+        },
+        {
+          "param": "Mod 1 destination",
+          "widget": "switch"
+        },
+        {
+          "param": "Depth 1",
+          "widget": "knob"
+        },
+        {
+          "param": "Rate",
+          "widget": "knob"
+        },
+        {
+          "param": "Mod 2 source",
+          "widget": "switch"
+        },
+        {
+          "param": "Mod 2 destination",
+          "widget": "switch"
+        },
+        {
+          "param": "Depth 2",
+          "widget": "knob"
+        },
+        {
+          "param": "LFO wave",
+          "widget": "switch"
+        }
+      ]
+    },
+    {
+      "name": "AMP",
+      "background": "AMP.png",
+      "controls": [
+        {
+          "param": "Amp attack",
+          "widget": "knob"
+        },
+        {
+          "param": "Amp decay",
+          "widget": "knob"
+        },
+        {
+          "param": "Amp sustain",
+          "widget": "knob"
+        },
+        {
+          "param": "Amp release",
+          "widget": "knob"
+        },
+        {
+          "param": "Volume",
+          "widget": "knob"
+        },
+        {
+          "param": "Cutoff",
+          "widget": "knob"
+        },
+        {
+          "param": "Resonance",
+          "widget": "knob"
+        },
+        {
+          "param": "Random",
+          "widget": "switch"
+        }
+      ]
+    }
+  ]
+}
