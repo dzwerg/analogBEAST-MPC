@@ -1,0 +1,20 @@
+name: Publish verified v0.1.2 packages
+on:
+  push:
+    branches: [release/upload-0.1.2]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          cd dist
+          sha256sum -c SHA256SUMS-0.1.2
+          cp SHA256SUMS-0.1.2 SHA256SUMS
+          gh release create v0.1.2 ANALOGBEAST-0.1.2-mpc-*.zip SHA256SUMS --target 599cb578d4d3c6684e7c75d92d9ca74bb0fc0124 --title 'ANALOGBEAST MPC v0.1.2' --notes 'Packaging-only update for Open-MPC #2183. Both ARM32 and ARM64 archives include the full GPL-3.0 and SDK MIT license. Plugin binaries, GUI, DSP, presets and randomizer unchanged. Both catalog checks passed with zero warnings. v0.1.1 tested on MPC Live II ARM32, MPC OS 3.11 on 2026-12-25, 2026-12-26 and 2026-12-28. The repackaged v0.1.2 and ARM64 have not been independently hardware-tested.'
+        env:
+          GH_TOKEN: ${{ github.token }}
