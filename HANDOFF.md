@@ -6,7 +6,7 @@ Sam bat um GPL-Lizenztext in beiden Installern und konkrete Hardwaretestdaten. D
 
 v0.1.2 ist eine reine Neuverpackung. Aus dist/analogbeast-0.1.1-mpc.zip wurde der SDK-Ordner entpackt und LICENSE sowie SDK-LICENSE hinzugefügt. Open-MPC main bei 32349ee358e3f96279b741ccce738a5079b6d3d3: tools/sdk_release.py mit --version 0.1.2 --id analogbeast --repo dzwerg/analogBEAST-MPC --license GPL-3.0-only. Beide ZIPs bestanden catalog_check.py --catalog mit 0 Warnungen. Registry: 665 Einträge, 0 Probleme. tests/touch.py bestanden. Bytevergleich mit den v0.1.1-Paketen: alle vorhandenen Plugin-Payload-Dateien identisch außer den drei Paketmetadaten plugin.json, mpc-plugin.json, plugin-meta.xml. LICENSE und SDK-LICENSE hinzugefügt. Keine DSP-, GUI- oder Randomizer-Änderungen.
 
-[Prüfsummen](release/v0.1.2-SHA256SUMS). Release v0.1.2 und bestehender PR #2183 werden mit den geprüften ZIPs aktualisiert; kein Merge.
+[Prüfsummen](release/v0.1.2-SHA256SUMS). [Release v0.1.2](https://github.com/dzwerg/analogBEAST-MPC/releases/tag/v0.1.2) veröffentlicht über [GitHub Actions](https://github.com/dzwerg/analogBEAST-MPC/actions/runs/52342316928). Beide SHA-256-Digests auf der öffentlichen Release-Seite stimmen mit den geprüften ZIPs überein. [PR #2183](https://github.com/open-mpc/mpc-vst-plugins/pull/2183) aktualisiert (Testdaten, neue SHA-256-Werte und Katalogprüfungen); Sam per Kommentar benachrichtigt. Der bisherige Katalogeintrag und Screenshot bleiben unverändert. Kein Merge; Maintainer-Review ausstehend.
 
 ## Vorheriger Stand
 
