@@ -1,6 +1,10 @@
 # ANALOGBEAST MPC · 0.1.1
 
-Privates Pre-Release für Akai MPC Standalone. v0.1.0 wurde auf der Live II erfolgreich getestet. Für v0.1.1 steht der Gerätetest aus.
+**DATENZWERGS EDELSCHROTT** · [Release v0.1.1](https://github.com/dzwerg/analogBEAST-MPC/releases/tag/v0.1.1) · GPL-3.0-only
+
+Auf MPC Live II (ARM32) mit MPC OS 3.11 getestet. Für ARM64 liegt kein Gerätetest vor. Die neuen Open-MPC-Installer wurden offline geprüft.
+
+Für Live II das armv7-ZIP wählen, für Gen2 aarch64. Prüfsummen stehen in SHA256SUMS. Bei manueller Installation den Ordner aus `portable/` verwenden. Im kombinierten SDK-ZIP liegt er direkt im Archiv.
 
 ## Installation auf der Live II
 
