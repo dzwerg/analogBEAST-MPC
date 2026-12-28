@@ -1,3 +1,23 @@
 [
-  { "id": "analogbeast", "version": "0.1.1", "device": "MPC Live II", "firmware": "3.11" }
+  {
+    "id": "analogbeast",
+    "version": "0.1.1",
+    "device": "MPC Live II",
+    "firmware": "3.11",
+    "date": "2026-12-28"
+  },
+  {
+    "id": "analogbeast",
+    "version": "0.1.1",
+    "device": "MPC Live II",
+    "firmware": "3.11",
+    "date": "2026-12-26"
+  },
+  {
+    "id": "analogbeast",
+    "version": "0.1.1",
+    "device": "MPC Live II",
+    "firmware": "3.11",
+    "date": "2026-12-25"
+  }
 ]
