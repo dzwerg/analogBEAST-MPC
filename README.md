@@ -1,8 +1,8 @@
-# ANALOGBEAST MPC · 0.1.1
+# ANALOGBEAST MPC · 0.1.2
 
-**DATENZWERGS EDELSCHROTT** · [Release v0.1.1](https://github.com/dzwerg/analogBEAST-MPC/releases/tag/v0.1.1) · GPL-3.0-only
+**DATENZWERGS EDELSCHROTT** · [Release v0.1.2](https://github.com/dzwerg/analogBEAST-MPC/releases/tag/v0.1.2) · GPL-3.0-only
 
-Auf MPC Live II (ARM32) mit MPC OS 3.11 getestet. Für ARM64 liegt kein Gerätetest vor. Die neuen Open-MPC-Installer wurden offline geprüft.
+Die unveränderte v0.1.1-Klangerzeugung wurde am 25., 26. und 28.12.2026 auf MPC Live II (ARM32), MPC OS 3.11, vom Autor getestet. v0.1.2 ist ausschließlich eine Neuverpackung mit GPL- und SDK-Lizenztext sowie aktualisierten Paketmetadaten. Beide Installer wurden offline geprüft; kein separater Gerätetest von v0.1.2 und kein ARM64-Gerätetest.
 
 Für Live II das armv7-ZIP wählen, für Gen2 aarch64. Prüfsummen stehen in SHA256SUMS. Bei manueller Installation den Ordner aus `portable/` verwenden. Im kombinierten SDK-ZIP liegt er direkt im Archiv.
 
