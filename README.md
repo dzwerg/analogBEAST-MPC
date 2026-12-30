@@ -1,6 +1,11 @@
-# ANALOGBEAST MPC · 0.1.2
+# ANALOGBEAST MPC · 0.1.3
 
-**DATENZWERGS EDELSCHROTT** · [Release v0.1.2](https://github.com/dzwerg/analogBEAST-MPC/releases/tag/v0.1.2) · GPL-3.0-only
+## 0.1.3 · MOVE Factory v1
+
+32 MOVE-Presets ergänzen die sieben bisherigen Sounds. Das gemeinsame ZIP enthält ARM32 und ARM64. Den Plugin-Ordner direkt nach VST2 Plugins kopieren. Alle 39 XPL wurden aus dem ZIP dekodiert und geprüft. Die Angaben zu getrennten Archiven unten betreffen 0.1.2.
+
+
+**DATENZWERGS EDELSCHROTT** · [Release v0.1.3](https://github.com/dzwerg/analogBEAST-MPC/releases/tag/v0.1.3) · GPL-3.0-only
 
 Die unveränderte v0.1.1-Klangerzeugung wurde am 25., 26. und 28.12.2026 auf MPC Live II (ARM32), MPC OS 3.11, vom Autor getestet. v0.1.2 ist ausschließlich eine Neuverpackung mit GPL- und SDK-Lizenztext sowie aktualisierten Paketmetadaten. Beide Installer wurden offline geprüft; kein separater Gerätetest von v0.1.2 und kein ARM64-Gerätetest.
 
@@ -10,7 +15,7 @@ Für Live II das armv7-ZIP wählen, für Gen2 aarch64. Prüfsummen stehen in SHA
 
 1. MPC OS **3.10.1 oder neuer** verwenden. Unter **Preferences → Enhancements (Beta)** zuerst **Enable Enhancements**, dann **External Plugin Support** einschalten.
 2. ZIP entpacken. Den vollständigen Ordner `dzwerg - VST - ANALOGBEAST` unverändert in `VST2 Plugins` auf der obersten Ebene einer SD-Karte oder eines USB-Laufwerks kopieren. Die Datei muss unter `VST2 Plugins/dzwerg - VST - ANALOGBEAST/plugin.json` liegen.
-3. Medium anschließen und bei Bedarf neu starten. Auf einer Plugin-Spur unter **External Plugins** das Instrument auswählen. Mit niedriger Abhörlautstärke beginnen. Sieben Werksklänge stehen im MPC-Preset-Browser.
+3. Medium anschließen und bei Bedarf neu starten. Auf einer Plugin-Spur unter **External Plugins** das Instrument auswählen. Mit niedriger Abhörlautstärke beginnen. 39 Werksklänge stehen im MPC-Preset-Browser.
 4. Zum Entfernen bei geschlossener Session nur den Plugin-Ordner vom Medium nehmen. Eigene Presets separat sichern.
 
 Das [offizielle SDK 1.2](https://github.com/inmusic-software/mpc-plugin-builder-sdk/tree/0e1866d2bb7d7527b4a1bde532aa754516bd0544) dokumentiert Live II als ARM32 in docs/building.md und docs/plugin-folder-format.md. Eine Statuszeile im Build nennt sie abweichend unter ARM64. Beide Bibliotheken sind enthalten. Das Instrument läuft nicht auf MPC Sample.

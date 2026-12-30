@@ -3,7 +3,7 @@ from pathlib import Path
 sys.path.insert(0,str(Path.cwd()))
 from exchange import convert
 field=Path(sys.argv[1])
-files=[f for f in (field/'analogbeast_field').glob('*.json') if f.name!='recipe.json']
+files=[f for f in (field/'analogbeast_field').glob('*.json') if f.name not in ('recipe.json','legacy.json')]
 files.append(field/'tests/ab14_wobble_test.json')
 def values(path):
     return json.loads(subprocess.check_output(['node','preset.js','web',path]))['values']

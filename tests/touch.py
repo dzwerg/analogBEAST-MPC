@@ -2,11 +2,11 @@
 import json
 from zipfile import ZipFile
 
-with ZipFile('dist/analogbeast-0.1.1-mpc.zip') as archive:
+with ZipFile('dist/analogbeast-0.1.3-mpc.zip') as archive:
     assert archive.testzip() is None
     def read(name):
         return archive.read(next(p for p in archive.namelist() if p.endswith('/'+name)))
-    assert json.loads(read('plugin.json'))['version']=='0.1.1'
+    assert json.loads(read('plugin.json'))['version']=='0.1.3'
     for bits,machine in [(32,40),(64,183)]:
         elf=read(f'analogbeast-arm{bits}.so')
         assert elf[:4]==b'\x7fELF' and int.from_bytes(elf[18:20],'little')==machine
@@ -27,3 +27,18 @@ with ZipFile('dist/analogbeast-0.1.1-mpc.zip') as archive:
     maps=json.loads(read('Q-Links.json'))['Screen Mode Q-Links']['map']
     assert len(maps)==5 and all(43 not in m['Q-Links'].values() for m in maps)
 print('ZIP, ARM32/64, five momentary buttons, tab indices and Q-Links OK')
+from pathlib import Path
+import tempfile,sys
+sys.path.insert(0,str(Path.cwd()))
+from exchange import convert
+with ZipFile('dist/analogbeast-0.1.3-mpc.zip') as archive, tempfile.TemporaryDirectory() as tmp:
+    files=sorted(f for f in archive.namelist() if f.endswith('.xpl'))
+    assert len(files)==39
+    for i,f in enumerate(files):
+        path=Path(tmp)/Path(f).name
+        path.write_bytes(archive.read(f))
+        actual=json.loads(convert('web',path))
+        import subprocess
+        expected=json.loads(subprocess.check_output(['node','preset.js','web','presets/presets.json',str(i)]))
+        assert actual['values']==expected['values'] and actual['name']==expected['name'],f
+print('39 packed XPL files decoded and compared')

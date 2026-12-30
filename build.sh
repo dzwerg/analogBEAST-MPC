@@ -22,3 +22,4 @@ python3 "$sdk/tools/build.py" .
 PYTHONPATH="$sdk/tools" python3 touch.py
 python3 "$sdk/tools/validate.py" . --strict
 python3 "$sdk/tools/package.py" .
+zip -q dist/analogbeast-0.1.3-mpc.zip LICENSE SDK-LICENSE
